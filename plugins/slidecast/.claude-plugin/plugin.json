@@ -5,8 +5,8 @@
   "author": {
     "name": "Ali Shaheen"
   },
-  "homepage": "https://github.com/your-org/slidecast",
-  "repository": "https://github.com/your-org/slidecast",
+  "homepage": "https://github.com/alinaqi/slidecast",
+  "repository": "https://github.com/alinaqi/slidecast",
   "license": "MIT",
   "keywords": ["presentation", "slides", "video", "elevenlabs", "tts", "voiceover", "deck"]
 }
