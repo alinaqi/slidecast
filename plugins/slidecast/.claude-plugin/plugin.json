@@ -1,0 +1,12 @@
+{
+  "name": "slidecast",
+  "description": "Generate self-contained HTML presentations and convert them into voiced, slide-synced MP4 videos using ElevenLabs text-to-speech. Bring your own ElevenLabs API key.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Ali Shaheen"
+  },
+  "homepage": "https://github.com/your-org/slidecast",
+  "repository": "https://github.com/your-org/slidecast",
+  "license": "MIT",
+  "keywords": ["presentation", "slides", "video", "elevenlabs", "tts", "voiceover", "deck"]
+}

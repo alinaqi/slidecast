@@ -1,0 +1,125 @@
+<!doctype html>
+<!--
+  slidecast deck template.
+  HOW TO USE
+  - Set the brand via the CSS variables in :root (--accent is the highlight colour).
+  - Set the deck title in <title> and the .brand wordmark.
+  - Each <section class="slide"> is one slide. Keep them in order.
+  - Reusable building blocks: h1/h2, .kicker, .sub, .card (+ .em), .two/.cols-3,
+    table, .flow + .node, .stat, .quote, .shot (screenshot), .foot (footer).
+  - The deck supports:  #N            -> jump to slide N
+                        ?render=1#N   -> hide nav chrome (used by the video build)
+                        ← / →         -> keyboard navigation
+  - Optional watermark: replace the .watermark contents with your logo SVG, or
+    delete the element. It is dimmed (opacity .05) bottom-right.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>My Presentation</title>
+<style>
+  :root{
+    --bg:#07111f; --bg2:#0d1b2a; --line:rgba(255,255,255,.10);
+    --accent:#10b981; --accent2:#34d399;        /* brand highlight */
+    --txt:#e8eef5; --muted:#93a4b8; --warn:#fb7185;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:#02060c;color:var(--txt);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow:hidden}
+  #deck{height:100vh;width:100vw;position:relative}
+  .slide{position:absolute;inset:0;display:none;flex-direction:column;padding:58px 78px 76px;
+    background:radial-gradient(1200px 700px at 78% -12%,color-mix(in srgb,var(--accent) 12%,transparent),transparent 60%),
+               linear-gradient(180deg,var(--bg),#040a12);}
+  .slide.active{display:flex;animation:fade .4s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .watermark{position:fixed;right:46px;bottom:38px;font-size:60px;font-weight:800;letter-spacing:-2px;
+    color:#cfe;opacity:.05;pointer-events:none;z-index:0}
+  .slide>*{position:relative;z-index:1}
+  .brand{position:absolute;top:26px;left:78px;font-weight:800;letter-spacing:-.5px;font-size:18px;z-index:2}
+  .tag{position:absolute;top:28px;right:78px;font-size:12px;color:var(--muted);border:1px solid var(--line);padding:4px 10px;border-radius:999px;z-index:2}
+  h1{font-size:58px;line-height:1.04;letter-spacing:-1.4px;margin:0 0 16px;font-weight:800}
+  h2{font-size:36px;letter-spacing:-.7px;margin:6px 0 22px;font-weight:750}
+  .em{color:var(--accent2)}
+  .kicker{color:var(--accent2);font-weight:700;text-transform:uppercase;letter-spacing:2px;font-size:13px;margin-bottom:14px}
+  .sub{color:var(--muted);font-size:20px;max-width:62ch}
+  .center{justify-content:center}
+  .grid{display:grid;gap:18px;margin-top:8px}.cols-2{grid-template-columns:1fr 1fr}.cols-3{grid-template-columns:1fr 1fr 1fr}
+  .card{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+  .card h3{font-size:18px;margin-bottom:8px;color:#fff}.card p,.card li{color:var(--muted);font-size:15.5px}
+  .card.em{border-color:color-mix(in srgb,var(--accent) 45%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 15%,transparent) inset}
+  ul{margin:6px 0 0 18px}li{margin:5px 0}
+  .lead{font-size:21px;color:var(--txt)}
+  table{border-collapse:collapse;width:100%;margin-top:10px;font-size:15.5px}
+  th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--accent2);font-size:12px;text-transform:uppercase;letter-spacing:1.2px}
+  td.k{color:#fff;font-weight:600;width:18%}
+  .pill{display:inline-block;font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--muted);margin:3px 6px 0 0}
+  .shot{flex:1;margin-top:14px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0a1422;display:flex;align-items:center;justify-content:center}
+  .shot img{width:100%;height:100%;object-fit:contain;object-position:top}
+  .flow{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px;font-size:15px}
+  .node{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 18px;min-width:150px}
+  .node b{display:block;color:#fff;margin-bottom:3px}.node.green{border-color:color-mix(in srgb,var(--accent) 50%,transparent)}
+  .arr{color:var(--accent2);font-size:22px}
+  .stat{font-size:44px;font-weight:800;letter-spacing:-1px;color:#fff;line-height:1}.stat span{color:var(--accent2)}
+  .big{font-size:26px;font-weight:750;line-height:1.28}
+  .good{color:var(--accent2)}.bad{color:var(--warn)}
+  .quote{font-size:22px;line-height:1.42;border-left:3px solid var(--accent);padding-left:18px;color:#cdd9e6;max-width:66ch}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+  .foot{position:absolute;bottom:24px;left:78px;right:78px;display:flex;justify-content:space-between;color:#5e7186;font-size:12.5px;border-top:1px solid var(--line);padding-top:12px;z-index:2}
+  .nav{position:fixed;bottom:18px;right:24px;display:flex;gap:8px;z-index:20}
+  .nav button{background:var(--bg2);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;font-size:14px}
+  .nav button:hover{border-color:var(--accent)}
+  .count{position:fixed;bottom:24px;left:24px;color:#5e7186;font-size:12px;z-index:20}
+</style>
+</head>
+<body>
+<!-- Optional dimmed brand watermark (swap text for an inline <svg> logo, or remove) -->
+<div class="watermark">brand</div>
+
+<div id="deck">
+
+  <!-- SLIDE 1 — Title -->
+  <section class="slide active center">
+    <div class="kicker">Subtitle / category</div>
+    <h1>Your Presentation Title</h1>
+    <p class="sub">One sentence that frames the whole story.</p>
+  </section>
+
+  <!-- SLIDE 2 — example: two cards -->
+  <section class="slide">
+    <div class="kicker">Section</div>
+    <h2>A point worth <span class="em">highlighting</span></h2>
+    <div class="two">
+      <div class="card"><h3>First idea</h3><p>Supporting detail goes here.</p></div>
+      <div class="card em"><h3 class="good">Second idea</h3><p>The emphasised takeaway.</p></div>
+    </div>
+    <div class="foot"><span>Your Presentation Title</span><span>Section</span></div>
+  </section>
+
+  <!-- SLIDE 3 — example: screenshot. Put images next to this file and reference them. -->
+  <section class="slide">
+    <div class="kicker">In the product</div>
+    <h2>A screen <span class="em">that matters</span></h2>
+    <div class="shot"><img src="assets/example.png" alt="screenshot"></div>
+    <div class="foot"><span>Your Presentation Title</span><span>Demo</span></div>
+  </section>
+
+  <!-- Add more <section class="slide"> ... </section> blocks here -->
+
+</div>
+
+<div class="count" id="count"></div>
+<div class="nav"><button onclick="go(-1)">‹ Prev</button><button onclick="go(1)">Next ›</button></div>
+<script>
+  const slides=[...document.querySelectorAll('.slide')];let i=0;
+  function show(n){slides[i].classList.remove('active');i=(n+slides.length)%slides.length;slides[i].classList.add('active');document.getElementById('count').textContent=(i+1)+' / '+slides.length;if(location.hash!=='#'+(i+1))history.replaceState(null,'','#'+(i+1));}
+  function go(d){show(i+d);}
+  if(/render/.test(location.search)){var s=document.createElement('style');s.textContent='.nav,.count{display:none!important}';document.head.appendChild(s);}
+  function fromHash(){const n=parseInt((location.hash||'').replace('#',''),10);if(n>=1&&n<=slides.length)show(n-1);else show(0);}
+  window.addEventListener('hashchange',fromHash);
+  document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key))go(1);if(['ArrowLeft','PageUp'].includes(e.key))go(-1);if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1);});
+  fromHash();
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "voice": "Stella - French Narration Voice",
+  "voice_id": "ebRwkdEFVZIx2A6YucFh",
+  "model": "eleven_multilingual_v2",
+  "notes": "One entry per deck slide. 'slide' is the slide number (#N) to show while 'text' is narrated. Spell out numbers and acronyms (e.g. 'N-P-S', 'twenty-four') so the voice reads them naturally.",
+  "segments": [
+    { "slide": 1, "text": "Welcome. This is the opening line, read over slide one." },
+    { "slide": 2, "text": "Slide two's narration. Keep each segment to two to four sentences for good pacing." },
+    { "slide": 3, "text": "And the closing thought, over the final slide." }
+  ]
+}

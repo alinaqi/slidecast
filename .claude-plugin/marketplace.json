@@ -1,0 +1,21 @@
+{
+  "name": "slidecast",
+  "owner": {
+    "name": "Ali Shaheen"
+  },
+  "metadata": {
+    "description": "Turn any topic into a polished HTML slide deck — then narrate it into a synced video with ElevenLabs."
+  },
+  "plugins": [
+    {
+      "name": "slidecast",
+      "source": "./plugins/slidecast",
+      "description": "Generate self-contained HTML presentations and convert them to voiced, slide-synced MP4 videos using ElevenLabs text-to-speech.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Ali Shaheen"
+      },
+      "keywords": ["presentation", "slides", "video", "elevenlabs", "tts", "voiceover", "html"]
+    }
+  ]
+}
