@@ -152,6 +152,10 @@ slidecast/
 
 Issues and PRs welcome. Keep scripts dependency-free (Python stdlib only) and ASCII-clean. Run `claude plugin validate` before submitting.
 
+## Privacy
+
+slidecast runs entirely on your machine and **collects no data** — no servers, no telemetry, no accounts. The only outbound request is your own narration text + voice settings going **directly to ElevenLabs** (with your key) to synthesize audio, governed by [ElevenLabs' privacy policy](https://elevenlabs.io/privacy). See [PRIVACY.md](./PRIVACY.md) for details.
+
 ## License
 
 [MIT](./LICENSE) © 2026 Ali Shaheen
